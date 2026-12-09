@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://pixelatedpomo.netlify.app/sitemap.xml

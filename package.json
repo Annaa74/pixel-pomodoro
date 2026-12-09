@@ -1,0 +1,9 @@
+{
+  "name": "pixel-pomo",
+  "version": "2.0.0",
+  "private": true,
+  "description": "A calm Pomodoro timer for study and deep work.",
+  "scripts": {
+    "build": "node build.mjs"
+  }
+}

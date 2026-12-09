@@ -1,102 +1,152 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Pixel Pomodoro Timer</title>
-    <link rel="stylesheet" href="style.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-     
-    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
-    <link rel="apple-touch-icon" sizes="57x57" href="/apple-icon-57x57.png">
-    <link rel="apple-touch-icon" sizes="60x60" href="/apple-icon-60x60.png">
-    <link rel="apple-touch-icon" sizes="72x72" href="/apple-icon-72x72.png">
-    <link rel="apple-touch-icon" sizes="76x76" href="/apple-icon-76x76.png">
-    <link rel="apple-touch-icon" sizes="114x114" href="/apple-icon-114x114.png">
-    <link rel="apple-touch-icon" sizes="120x120" href="/apple-icon-120x120.png">
-    <link rel="apple-touch-icon" sizes="144x144" href="/apple-icon-144x144.png">
-    <link rel="apple-touch-icon" sizes="152x152" href="/apple-icon-152x152.png">
-    <link rel="apple-touch-icon" sizes="180x180" href="/apple-icon-180x180.png">
-    <link rel="icon" type="image/png" sizes="192x192"  href="/android-icon-192x192.png">
-    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
-    <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">
-    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
-    <link rel="manifest" href="/manifest.json">
-    <meta name="msapplication-TileColor" content="#ffffff">
-    <meta name="msapplication-TileImage" content="/ms-icon-144x144.png">
-    <meta name="theme-color" content="#ffffff">
-
-
-
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f2e9">
+  <meta name="description" content="A calm, pixel-inspired study timer. Plan a task, focus in flexible sessions, and see your progress build over time.">
+  <meta name="keywords" content="Pomodoro timer, study timer, focus timer, study planner, productivity timer, pixel pomodoro">
+  <meta name="author" content="Ananya Baghel">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Pixel Pomo — Make room for one thing">
+  <meta property="og:description" content="A calm, pixel-inspired timer for study and deep work. Plan a task, focus, and let small sessions add up.">
+  <meta property="og:url" content="https://pixelatedpomo.netlify.app/">
+  <meta property="og:image" content="https://pixelatedpomo.netlify.app/og-cover.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Pixel Pomo, a calm pixel-inspired Pomodoro timer for study and deep work">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Pixel Pomo","applicationCategory":"ProductivityApplication","operatingSystem":"Any browser","url":"https://pixelatedpomo.netlify.app/","description":"A calm, pixel-inspired Pomodoro timer for study and deep work, with tasks, flexible sessions, focus history, and optional sound."}</script>
+  <link rel="canonical" href="https://pixelatedpomo.netlify.app/">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+  <link rel="apple-touch-icon" href="apple-icon.png">
+  <link rel="manifest" href="manifest.json">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Press+Start+2P&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" href="assets/scenes/desk.webp" type="image/webp">
+  <link rel="stylesheet" href="style.css">
+  <title>Pixelated Pomodoro — A little pixel, a lot more focus</title>
 </head>
 <body>
-    <div class="container">
-        <h1>PixelPomo</h1>
-        <div class="timer">
-            <span id="minutes">25</span>:<span id="seconds">00</span>
-        </div>
-        <div class="controls">
-            <button id="start">Start</button>
-            <button id="pause">Pause</button>
-            <button id="reset">Reset</button>
-        </div>
-        <div class="task-status">
-            <p id="status" class="pixel-font">Work</p>
-            <p id="repetitions"></p>
-        </div>
-        <select id="backgroundSelector">
-            <option value="animated.gif">Animated Theme 0</option>
-            <option value="animated20.gif">Animated Theme 1</option>
-            <option value="animated1.gif">Animated Theme 2</option>
-            <option value="animated2.gif">Animated Theme 3</option>
-            <option value="animated3.gif">Animated Theme 4</option>
-            <option value="animated4.gif">Animated Theme 5</option>
-            <option value="animated5.gif">Animated Theme 6</option>
-            <option value="animated6.gif">Animated Theme 7</option>
-            <option value="animated7.gif">Animated Theme 8</option>
-            <option value="animated8.gif">Animated Theme 9</option>
-            <option value="animated9.gif">Animated Theme 10</option>
-            <option value="animated10.gif">Animated Theme 11</option>
-            <option value="animated11.gif">Animated Theme 12</option>
-            <option value="animated12.gif">Animated Theme 13</option>
-            <option value="animated13.gif">Animated Theme 14</option>
-            <option value="animated14.gif">Animated Theme 15</option>
-            <option value="animated15.gif">Animated Theme 16</option>
-            <option value="animated16.gif">Animated Theme 17</option>
-            <option value="animated17.gif">Animated Theme 18</option>
-            <option value="animated18.gif">Animated Theme 19</option>
-            <option value="animated19.gif">Animated Theme 20</option>
-        </select>
-        <select id="musicSelector">
-            <option value="" selected>No Music</option>
-            <option value="music16.mp3">Music 1</option>
-            <option value="music1.mp3">Music 2</option>
-            <option value="music2.mp3">Music 3</option>
-            <option value="music3.mp3">Music 4</option>
-            <option value="music4.mp3">Music 5</option>
-            <option value="music5.mp3">Music 6</option>
-            <option value="music6.mp3">Music 7</option>
-            <option value="music7.mp3">Music 8</option>
-            <option value="music8.mp3">Music 9</option>
-            <option value="music9.mp3">Music 10</option>
-            <option value="music10.mp3">Music 11</option>
-            <option value="music11.mp3">Music 12</option>
-            <option value="music12.mp3">Music 13</option>
-            <option value="music13.mp3">Music 14</option>
-            <option value="music14.mp3">Music 15</option>
-            <option value="music15.mp3">Music 16</option>
-            <option value="music.mp3">Music 17</option>
-            <option value="music17.mp3">Music 18</option>
-            <option value="music18.mp3">Music 19</option>
-            <option value="music19.mp3">Music 20</option>
-        </select>
-        <audio id="musicPlayer" loop></audio>
-        <audio id="alarmSound" src="alarm.wav"></audio>
-        <button id="focusModeButton">Focus Mode</button>
-        <p id="appreciation" class="appreciation-text"></p>
+  <a class="skip-link" href="#main">Skip to timer</a>
+  <header class="topbar">
+    <a class="brand" href="#main" aria-label="Pixelated Pomodoro home"><span class="brand-name">pixelated pomodoro</span></a>
+    <nav class="main-nav" aria-label="Main navigation">
+      <a href="#main" aria-current="page">Focus</a>
+      <a href="#progress">Progress</a>
+    </nav>
+    <div class="top-actions">
+      <button class="icon-button world-button" id="openStudyWorld" type="button" aria-label="Enter your miniature study world" title="Study world"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 19.5h18M5.5 19V9.5l6.5-5 6.5 5V19M8 19v-5.5h8V19M2.5 11.5l9.5-7 9.5 7M10 10h.01M14 10h.01"></path></svg></button>
+      <button class="icon-button share-button" id="shareButton" type="button" aria-label="Share Pixel Pomo" title="Share Pixel Pomo"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><path d="m8.7 10.7 6.6-4.4m-6.6 7 6.6 4.4"></path></svg></button>
+      <button class="icon-button settings-button" id="openSettings" type="button" aria-label="Open timer settings" title="Settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Z"></path><path d="m19.4 15 .1.1a1.7 1.7 0 0 1-2.4 2.4l-.1-.1a1.7 1.7 0 0 0-2.9 1.2v.2a1.7 1.7 0 0 1-3.4 0v-.2a1.7 1.7 0 0 0-2.9-1.2l-.1.1a1.7 1.7 0 0 1-2.4-2.4l.1-.1a1.7 1.7 0 0 0-1.2-2.9H4a1.7 1.7 0 0 1 0-3.4h.2a1.7 1.7 0 0 0 1.2-2.9l-.1-.1a1.7 1.7 0 0 1 2.4-2.4l.1.1a1.7 1.7 0 0 0 2.9-1.2V2a1.7 1.7 0 0 1 3.4 0v.2a1.7 1.7 0 0 0 2.9 1.2l.1-.1a1.7 1.7 0 0 1 2.4 2.4l-.1.1a1.7 1.7 0 0 0 1.2 2.9h.2a1.7 1.7 0 0 1 0 3.4h-.2a1.7 1.7 0 0 0-1.2 2.9Z"></path></svg></button>
+      <button class="avatar-button" id="focusModeButton" type="button" aria-label="Enter focus mode" title="Focus mode"><span>AB</span></button>
     </div>
-    <a href="https://www.linkedin.com/in/ananya-baghel-327307288/" target="_blank" class="watermark">Made by Ananya Baghel <img src="pixelheart.png" alt="Pixel Heart" class="pixel-heart"></a>
-    <script src="script.js"></script>
+  </header>
+
+  <button class="focus-exit" id="exitFocusMode" type="button">Exit focus mode <span aria-hidden="true">×</span></button>
+  <main id="main" class="app-shell">
+    <section class="welcome-row" aria-labelledby="welcome-title">
+      <div>
+        <p class="eyebrow"><span class="status-dot"></span><span id="todayLabel">YOUR STUDY DESK</span></p>
+        <h1 id="welcome-title">Make room for <em>one thing.</em></h1>
+        <p class="welcome-copy">A calm Pomodoro timer for study and deep work. A little structure, one focus block at a time.</p>
+      </div>
+      <div class="goal-chip"><span class="goal-icon" aria-hidden="true">✳</span><span><b id="goalLabel">0 / 120</b><small>focus minutes today</small></span><button id="editGoal" type="button" aria-label="Set daily focus goal" title="Set daily goal">＋</button></div>
+    </section>
+
+    <div class="dashboard-grid">
+      <section class="focus-card" id="focusCard" data-phase="focus" aria-labelledby="phaseTitle">
+        <div class="focus-card-top">
+          <div class="phase-label"><span class="phase-spark" aria-hidden="true">✳</span><div><p id="phaseTitle">FOCUS SESSION</p><span id="activeTaskLabel">Choose a task or settle in</span></div></div>
+          <button class="icon-button focus-settings" id="timerSettings" type="button" aria-label="Adjust timer settings" title="Timer settings"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1-2.4 2.4-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.6v.2h-3.4v-.2a1.7 1.7 0 0 0-1-1.6 1.7 1.7 0 0 0-1.9.3l-.1.1-2.4-2.4.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.6-1H4.2v-3.4h.2a1.7 1.7 0 0 0 1.6-1 1.7 1.7 0 0 0-.3-1.9l-.1-.1L8 5.2l.1.1a1.7 1.7 0 0 0 1.9.3 1.7 1.7 0 0 0 1-1.6v-.2h3.4V4a1.7 1.7 0 0 0 1 1.6 1.7 1.7 0 0 0 1.9-.3l.1-.1 2.4 2.4-.1.1a1.7 1.7 0 0 0-.3 1.9 1.7 1.7 0 0 0 1.6 1h.2V14h-.2a1.7 1.7 0 0 0-1.6 1Z"></path></svg></button>
+        </div>
+        <div class="cycle-track" aria-label="Focus cycle progress"><span class="cycle-caption" id="cycleCaption">SESSION 1 OF 4</span><div class="cycle-dots" id="cycleDots"><i class="is-current"></i><i></i><i></i><i></i></div></div>
+        <div class="timer-layout">
+          <div class="timer-wrap" aria-live="off">
+            <svg class="timer-ring" viewBox="0 0 300 300" aria-hidden="true"><circle class="ring-track" cx="150" cy="150" r="132"></circle><circle class="ring-progress" id="ringProgress" cx="150" cy="150" r="132"></circle></svg>
+            <div class="timer-readout"><span id="timeDisplay" role="timer" aria-label="25 minutes remaining">25:00</span><span class="timer-caption" id="timerCaption">TIME TO SETTLE IN</span></div>
+          </div>
+          <div class="scene-wrap" id="sceneWrap">
+            <img id="sceneImage" src="assets/scenes/desk.webp" width="900" height="544" fetchpriority="high" decoding="async" alt="Pixel art of someone studying at a desk beside a rainy window">
+            <div class="scene-label"><span class="scene-live-dot"></span><span id="sceneName">Rainy desk</span></div>
+            <button class="scene-change" id="cycleScene" type="button" aria-label="Change pixel scene" title="Change scene">↻</button>
+          </div>
+        </div>
+        <div class="timer-bottom">
+          <div class="timer-controls"><button class="primary-control" id="startButton" type="button"><span aria-hidden="true">▶</span><span id="startLabel">Start focus</span></button><button class="secondary-control" id="pauseButton" type="button" hidden>Pause</button><button class="skip-control" id="skipButton" type="button" aria-label="Skip current session" title="Skip session">↷</button></div>
+          <div class="timer-footnote"><span class="keyboard-shortcut">SPACE</span> start / pause <span class="foot-divider">·</span> <span id="soundStatus">Sound off</span></div>
+        </div>
+        <div class="completion-callout" id="completionCallout" hidden><span class="completion-spark">✳</span><div><b id="completionTitle">Focus block complete</b><span id="completionMessage">Take a short break when you’re ready.</span></div><button id="nextPhaseButton" type="button">Start break <span>→</span></button></div>
+      </section>
+
+      <aside class="plan-card" aria-labelledby="planTitle">
+        <div class="card-heading"><div><p class="eyebrow">TODAY'S PLAN</p><h2 id="planTitle">A few good next steps.</h2></div><span class="task-count" id="taskCount">0</span></div>
+        <form class="task-form" id="taskForm"><label class="sr-only" for="taskInput">Add a task</label><input id="taskInput" name="task" type="text" maxlength="100" placeholder="What would you like to focus on?" autocomplete="off"><button type="submit" aria-label="Add task" title="Add task">＋</button></form>
+        <ul class="task-list" id="taskList" aria-live="polite"></ul>
+        <div class="empty-tasks" id="emptyTasks"><span class="empty-spark" aria-hidden="true">✳</span><p>Start with one small thing.<br><span>It can be as simple as “read 5 pages”.</span></p></div>
+        <div class="plan-bottom"><span id="tasksRemaining">A clear desk begins with a clear next step.</span><button id="clearDone" type="button" hidden>Clear done</button></div>
+        <div class="audio-row"><div class="audio-icon" aria-hidden="true">♫</div><div class="audio-copy"><b>Focus sound</b><span id="audioLabel">A little quiet goes a long way</span></div><select id="musicSelector" aria-label="Choose a background focus mix"><option value="">Off</option><option value="music.mp3">Mix 01</option><option value="music1.mp3">Mix 02</option><option value="music16.mp3">Mix 03</option></select><button class="audio-toggle" id="audioToggle" type="button" aria-label="Play focus sound" title="Play focus sound">▶</button><audio id="musicPlayer" loop preload="none"></audio></div>
+      </aside>
+    </div>
+
+    <section class="stats-row" aria-label="Today's focus summary">
+      <article class="stat-card stat-time"><span class="stat-icon">◷</span><div><span class="stat-label">FOCUSED TODAY</span><b><span id="todayFocus">0</span><small>min</small></b><span class="stat-detail" id="todayFocusDetail">Your day is still wide open.</span></div><div class="stat-art time-art" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div></article>
+      <article class="stat-card stat-sessions"><span class="stat-icon">✳</span><div><span class="stat-label">BLOCKS FINISHED</span><b id="todaySessions">0</b><span class="stat-detail">One block is a real start.</span></div><div class="mini-tomatoes" id="tomatoMarks" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div></article>
+      <article class="stat-card stat-streak"><span class="stat-icon">↗</span><div><span class="stat-label">FOCUS STREAK</span><b><span id="streakCount">0</span><small>days</small></b><span class="stat-detail">Show up in your own time.</span></div><div class="streak-sparkle" aria-hidden="true">✺</div></article>
+    </section>
+
+    <section class="progress-card" id="progress" aria-labelledby="progressTitle">
+      <div class="progress-heading"><div><p class="eyebrow">THE WEEK SO FAR</p><h2 id="progressTitle">Small sessions add up.</h2></div><div class="week-total"><b id="weekTotal">0m</b><span>focused this week</span></div></div>
+      <div class="week-chart" id="weekChart" role="img" aria-label="Focus minutes for the last seven days"></div>
+      <div class="progress-footer"><span class="chart-legend"><i></i> Focus minutes</span><span id="weekReflection">No rush. Your next session is a fresh start.</span><a href="#progress" id="exportData">Export my data ↓</a></div>
+    </section>
+
+    <footer class="app-footer"><span>Created by Ananya</span><a href="https://github.com/Annaa74" target="_blank" rel="noreferrer">GitHub @Annaa74</a><a href="https://x.com/annaa74" target="_blank" rel="noreferrer">X @Annaa74</a></footer>
+  </main>
+
+  <section class="learn-more" aria-labelledby="learnTitle"><div class="learn-intro"><p class="eyebrow">A GOOD RHYTHM, YOUR WAY</p><h2 id="learnTitle">A Pomodoro timer for the <em>real shape of a study day.</em></h2><p>Pixel Pomo helps you plan one task, focus in a chosen rhythm, take breaks, and see your study time add up. Your tasks and focus history stay in this browser.</p></div><div class="faq-list"><details><summary>What is a Pomodoro timer?</summary><p>Pomodoro is a simple focus rhythm: work for a chosen period, take a short break, then repeat. Many people start with 25 minutes of focus and a 5 minute break. Pixel Pomo lets you adjust the timing to fit the task and your energy.</p></details><details><summary>How long should I study before taking a break?</summary><p>There is no single best session length. Start with a block that feels manageable, then use the settings to make it longer or shorter. After a few focus blocks, a longer break can help you reset.</p></details><details><summary>Does Pixel Pomo save my tasks or share my data?</summary><p>Your tasks, notes, settings, and focus history are saved locally in this browser. They are not uploaded to an account. Use “Export my data” to keep a copy for yourself.</p></details></div></section>
+  <dialog class="study-world" id="studyWorld" aria-labelledby="worldTitle">
+    <div class="world-sky" aria-hidden="true">
+      <div class="world-sun"></div>
+      <div class="world-cloud cloud-one"><i></i><i></i><i></i></div><div class="world-cloud cloud-two"><i></i><i></i><i></i></div><div class="world-cloud cloud-three"><i></i><i></i><i></i></div>
+      <div class="world-mountain mountain-back"></div><div class="world-mountain mountain-mid"></div>
+      <div class="world-hill hill-far"></div><div class="world-hill hill-near"></div>
+      <div class="world-path"></div><div class="world-water"></div>
+      <div class="world-library"><div class="library-roof"></div><div class="library-sign">✳</div><div class="library-windows"><i></i><i></i><i></i></div><div class="library-door"></div><div class="library-steps"></div></div>
+      <div class="world-house house-left"><i></i><i></i><b></b></div><div class="world-house house-right"><i></i><i></i><b></b></div>
+      <div class="world-tree tree-one"><i></i><b></b></div><div class="world-tree tree-two"><i></i><b></b></div><div class="world-tree tree-three"><i></i><b></b></div><div class="world-tree tree-four"><i></i><b></b></div>
+      <div class="world-lamp lamp-one"><i></i></div><div class="world-lamp lamp-two"><i></i></div>
+      <div class="world-fireflies"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    </div>
+    <header class="world-toolbar"><div class="world-brand"><div><p class="eyebrow">A LITTLE SPACE TO THINK</p><h2 id="worldTitle">The Focus Grove</h2></div></div><div class="world-toolbar-actions"><button id="openWorldControls" class="world-tool-button" type="button" aria-label="Customize scene, sound, and widget" title="Customize world"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16M8 5v4m8-4v4m-5 1v4m6 1v4"></path></svg></button><button id="closeStudyWorld" class="world-close" type="button" aria-label="Return to timer" title="Return to timer" autofocus><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"></path></svg></button></div></header>
+    <div class="world-caption"><span class="world-live-dot" aria-hidden="true"></span><span id="worldStatus" aria-live="polite">Your little world is settling in.</span></div>
+    <div class="world-residents" id="worldResidents" aria-label="Miniature study companions"></div>
+    <div class="world-dock"><div class="world-dock-note"><span class="world-dock-icon" aria-hidden="true">✦</span><div><b><span id="worldResidentCount" aria-live="polite">1</span> <span id="worldResidentLabel">tiny neighbor</span><span id="worldPlural"> is</span> here</b><span>Finish a focus block and welcome another.</span></div></div><div class="world-dock-timer"><div><span id="worldPhase">FOCUS SESSION</span><b id="worldTime">25:00</b></div><button id="worldTimerToggle" type="button" aria-label="Start focus timer"><span aria-hidden="true">▶</span><span id="worldToggleLabel">Start focus</span></button></div></div>
+    <section class="world-controls" id="worldControls" aria-labelledby="worldControlsTitle" hidden>
+      <div class="world-controls-head"><div><p class="eyebrow">MAKE THE DESK YOURS</p><h3 id="worldControlsTitle">Scene, sound, and a little widget.</h3></div><button id="closeWorldControls" class="world-panel-close" type="button" aria-label="Close world controls">×</button></div>
+      <div class="world-control-group"><div class="world-control-title"><b>Animated scene</b><span id="selectedWorldScene">Rainy desk</span></div><div class="world-scene-options" id="worldSceneOptions"></div></div>
+      <div class="world-control-row"><label for="worldMusicSelector"><b>Focus music</b><span>Choose a loop for this world.</span></label><select id="worldMusicSelector"><option value="">Quiet</option><option value="music.mp3">Mix 01 · soft room</option><option value="music1.mp3">Mix 02 · night study</option><option value="music16.mp3">Mix 03 · warm rain</option></select></div>
+      <div class="world-control-row"><div><b>Timer accessory</b><span>Change the glow on your timer.</span></div><div class="accent-options" role="group" aria-label="Timer accent"><button type="button" data-accent="lime" aria-label="Lime timer glow">●</button><button type="button" data-accent="coral" aria-label="Coral timer glow">●</button><button type="button" data-accent="gold" aria-label="Gold timer glow">●</button></div></div>
+      <div class="world-control-row widget-row"><div><b>Pin timer widget</b><span>Keep a mini timer above other scenes.</span></div><button id="toggleTimerWidget" class="widget-toggle" type="button" aria-pressed="false"><span></span></button></div>
+    </section>
+    <p class="world-local-note">Your miniature world grows from your focus history on this device.</p>
+  </dialog>
+  <dialog class="settings-dialog" id="settingsDialog" aria-labelledby="settingsTitle">
+    <form method="dialog" class="dialog-bar"><div><p class="eyebrow">MAKE IT YOURS</p><h2 id="settingsTitle">Timer settings</h2></div><button class="icon-button close-settings" aria-label="Close settings">×</button></form>
+    <form id="settingsForm" class="settings-form">
+      <fieldset><legend>Session rhythm</legend><div class="duration-grid"><label>Focus <span><input name="focus" type="number" min="1" max="120" required><small>min</small></span></label><label>Short break <span><input name="shortBreak" type="number" min="1" max="30" required><small>min</small></span></label><label>Long break <span><input name="longBreak" type="number" min="1" max="60" required><small>min</small></span></label><label>Long break every <span><input name="cycleLength" type="number" min="2" max="8" required><small>blocks</small></span></label></div></fieldset>
+      <label class="setting-row"><span><b>Start the next block automatically</b><small>Keep a gentle flow between focus and breaks.</small></span><input name="autoStart" type="checkbox"></label>
+      <label class="setting-row"><span><b>Completion sound</b><small>A soft cue when a focus block ends.</small></span><input name="alarm" type="checkbox"></label>
+      <label class="setting-row"><span><b>Desktop timer alerts</b><small>Show a browser notification when a session ends.</small></span><input name="notifications" type="checkbox"></label>
+      <label class="setting-row"><span><b>Daily focus target</b><small>Minutes you’d like to make room for each day.</small></span><span class="goal-input-wrap"><input name="goal" type="number" min="15" max="720" step="15" required><small>min</small></span></label>
+      <div class="settings-actions"><button class="quiet-action" id="resetData" type="button">Reset my data</button><button class="save-settings" type="submit">Save settings</button></div>
+    </form>
+  </dialog>
+  <dialog class="summary-dialog" id="summaryDialog" aria-labelledby="summaryTitle"><button class="summary-close icon-button" id="closeSummary" type="button" aria-label="Close session summary">×</button><span class="summary-sticker" aria-hidden="true">✳</span><p class="eyebrow">A MOMENT TO NOTICE</p><h2 id="summaryTitle">You showed up.</h2><p id="summaryText">One little block is more than zero.</p><label for="sessionNote">Anything you want to remember?</label><textarea id="sessionNote" rows="3" maxlength="280" placeholder="A thought, a win, or what to pick up next time…"></textarea><button class="save-note" id="saveNote" type="button">Save note & continue</button></dialog>
+  <aside class="timer-widget" id="timerWidget" hidden aria-label="Pinned focus timer"><span class="widget-kicker" id="widgetPhase">FOCUS</span><b id="widgetTime">25:00</b><button id="widgetToggle" type="button" aria-label="Start pinned timer">▶</button><button id="closeTimerWidget" class="widget-dismiss" type="button" aria-label="Unpin timer">×</button></aside>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="script.js" defer></script>
 </body>
 </html>

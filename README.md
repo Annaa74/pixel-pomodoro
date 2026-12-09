@@ -1,61 +1,32 @@
  
 
-# 🌸 Pixel Pomodoro
+A calm Pomodoro timer for study and deep work. Pixel Pomo keeps the next task, timer, optional focus sound, and personal progress in one place. Tasks and focus history stay in the browser and can be exported as JSON.
 
-A lightweight, playful **Pomodoro Timer** built with **HTML, CSS, and JavaScript**, designed to make productivity fun with **pixel-art GIFs** and **retro sound effects**. Perfect for students, developers, or anyone who wants to stay focused while enjoying a touch of nostalgia.
+## Run locally
 
----
+Use a local web server so the app can register its offline service worker:
 
-## ✨ Features
-- ⏱️ **Pomodoro Technique**: Focus and break cycles to boost productivity.  
-- 🎨 **Pixel Aesthetic**: Animated GIFs and pixel icons for a retro vibe.  
-- 🔊 **Sound Effects**: Audio cues to signal session changes.  
-- 🎮 **Interactive UI**: Dropdown menu to choose your favorite GIF theme.  
-- 🌐 **Responsive Design**: Works smoothly across devices and browsers.  
-
----
-
-## 🚀 Demo
-Try it live here: [Pixel Pomodoro Timer](https://pixelatedpomo.netlify.app)
-
----
-
-## 📂 Project Structure
-```
-pixel-pomodoro/
-│── index.html        # Main app page
-│── style.css         # Styling and pixel theme
-│── script.js         # Timer logic and interactivity
-│── assets/           # GIFs, icons, and audio files
+```sh
+npm run build
+cd dist
+python3 -m http.server 8000
 ```
 
----
+Then open `http://localhost:8000`. The app has no runtime package dependencies.
 
-## ⚡ Getting Started
-1. Clone the repository:
-   ```bash
-   git clone https://github.com/Annaa74/pixel-pomodoro.git
-   ```
-2. Open `index.html` in your browser.  
-3. Select a GIF theme from the dropdown and start your focus session!  
+## Build and hosting
 
----
+`npm run build` creates `dist/` from only the files used by the product. The original GIFs and unused audio remain in the repository source, but are not included in the deploy bundle. Netlify is configured to run this command and publish `dist/` through `netlify.toml`.
 
-## 🛠️ Tech Stack
-- **HTML5**  
-- **CSS3**  
-- **JavaScript (Vanilla)**  
+The app shell and first scene are cached for offline return visits. Additional scenes cache as they are selected. Search metadata, structured data, `robots.txt`, and a sitemap are included; search discovery and ranking depend on the search engine and are not guaranteed.
 
----
+## Product features
 
-## 🌟 Future Improvements
-- Add customizable session lengths.  
-- Preload GIFs for smoother transitions.  
-- Convert GIFs to WebP/MP4 for faster loading.  
-- Dark mode toggle for late-night focus sessions.  
-
----
-
-## 💡 Inspiration
-Pixel Pomodoro was created to combine **productivity** with **playfulness**, turning the Pomodoro technique into a visually engaging experience.  
+- Timestamp-based focus and break timer that stays aligned after the tab sleeps or reloads.
+- Editable focus rhythm, daily goal, completion cue, and optional browser notifications.
+- Tasks, session notes, weekly progress, local persistence, and JSON export.
+- Four optimized WebP pixel scenes, with still posters for reduced-motion preferences.
+- An immersive animated miniature world that gains a companion with each completed focus block.
+- The original full-screen animated pixel scene is restored as the world backdrop, with the timer and companions layered above it.
+- Optional focus audio, focus mode, share action, and installable/offline app shell.
  
