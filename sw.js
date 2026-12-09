@@ -1,4 +1,4 @@
-const CACHE = "pixel-pomo-v3";
+const CACHE = "pixel-pomo-v4";
 const SHELL = [
   "./", "./index.html", "./style.css", "./script.js", "./manifest.json", "./favicon.svg", "./favicon.ico",
   "./favicon-32x32.png", "./apple-icon.png", "./android-icon-192x192.png", "./og-cover.png",
