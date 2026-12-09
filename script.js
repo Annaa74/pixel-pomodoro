@@ -300,6 +300,7 @@
     const accent = state.appearance.accent || "lime";
     elements.world.style.setProperty("--world-backdrop", `url("${selected.key}")`);
     elements.world.style.setProperty("--world-accent", `var(--accent-${accent})`);
+    document.body.style.setProperty("--world-backdrop", `url("${selected.key}")`);
     if (elements.selectedWorldScene) elements.selectedWorldScene.textContent = selected.name;
     if (elements.worldMusicSelector) elements.worldMusicSelector.value = state.audio || "";
     if (elements.timerWidget) elements.timerWidget.hidden = !state.appearance.widget;
